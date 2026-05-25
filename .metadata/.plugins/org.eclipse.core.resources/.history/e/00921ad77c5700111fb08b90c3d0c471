@@ -1,0 +1,42 @@
+package com.productorder.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+import com.productorder.model.Product;
+
+@Service
+public class OrderServiceImpl implements IOrderService{
+	
+    private RestClient restClient;
+    //provide the application name
+    private final String BASEURL = "http://product-catalog/product-service/v1/products"; 
+  
+	public OrderServiceImpl(RestClient.Builder restClientBuilder) {
+		super();
+		//call the method of Builder interface
+		this.restClient = restClientBuilder.build();
+	}
+
+	@Override
+	public String placeOrder(int productId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Product> getSortedProducts() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Product> getByCategoryPrice(String category, double price) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+
+}

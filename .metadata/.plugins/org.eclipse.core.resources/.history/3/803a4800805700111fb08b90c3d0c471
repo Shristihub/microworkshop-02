@@ -1,0 +1,17 @@
+package com.productorder.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestClient;
+
+@Configuration
+public class AppConfig {
+
+	
+	// add a bean definition to creat a reference of RestClient.Builder 
+	//getting a reference of - restclient builder
+	@Bean
+	RestClient.Builder builder(){
+		return  RestClient.builder();
+	}
+}

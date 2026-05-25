@@ -1,0 +1,45 @@
+package com.productcatalog.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.productcatalog.model.Product;
+import com.productcatalog.util.ProductUtil;
+
+@Service
+public class ProductServiceImpl implements IProductService{
+	
+	private ProductUtil productUtil;
+	
+
+	public ProductServiceImpl(ProductUtil productUtil) {
+		super();
+		this.productUtil = productUtil;
+	}
+
+	@Override
+	public List<Product> getAllProducts() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Product> getByCategory(String category) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Product> getByLesserPrice(double price) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Product getById(int productId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

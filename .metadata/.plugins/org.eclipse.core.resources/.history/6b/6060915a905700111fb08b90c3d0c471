@@ -1,0 +1,24 @@
+server:
+  port: 9000
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+  # http://localhost:9000/catalog/products ====> http://product-catalog/product-service/v1/products
+          - id: productService
+            uri: lb://product-catalog  
+            predicates:
+            - Path= /catalog/**
+            filters:
+             - RewritePath=/catalog/(?<segment>.*),/product-service/v1/${segment}
+ # http://localhost:9000/orders/products ====> http://product-order/order-service/v1/orders/products
+          - id: orderService
+            uri: lb://product-order  
+            predicates: 
+             - Path= /orders/**
+            filters:
+              - RewritePath=/orders/(?<segment>.*),/order-service/v1/orders/${segment}					
